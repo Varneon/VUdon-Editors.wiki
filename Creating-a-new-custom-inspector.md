@@ -1,4 +1,4 @@
-## 1. Create a script you want to create custom inspector for
+## 1. Create a script you want to create a custom inspector for
 
 ```csharp
 using UnityEngine;
@@ -19,7 +19,7 @@ namespace Varneon.Examples
 }
 ```
 
-## 2. Create a new editor script which inherits from `Varneon.VUdon.Editors.Editor.InspectorBase`
+## 2. Create a new editor script which inherits from [`Varneon.VUdon.Editors.Editor.InspectorBase`](https://github.com/Varneon/VUdon-Editors/blob/main/Packages/com.varneon.vudon.editors/Editor/InspectorBase.cs)
 ### 2. 1 Implement the abstract properties
 ```csharp
 using UnityEditor;
@@ -40,7 +40,7 @@ namespace Varneon.Examples
 ```
 
 ### 2. 2 Provide a new header for the inspector
-2. 2) A) Utilize the provided `InspectorHeaderBuilder`
+2. 2) A) Utilize the provided [`InspectorHeaderBuilder`](https://github.com/Varneon/VUdon-Editors/blob/main/Packages/com.varneon.vudon.editors/Editor/InspectorHeaderBuilder.cs)
 ```csharp
         [SerializeField]
         private Texture2D headerIcon;
@@ -54,7 +54,7 @@ namespace Varneon.Examples
             .Build();
 ```
 
-2. 2) B) Create a new header manually
+2. 2) B) Create a new header manually by creating a new instance of [`InspectorHeader`](https://github.com/Varneon/VUdon-Editors/blob/main/Packages/com.varneon.vudon.editors/Editor/InspectorHeader.cs)
 ```csharp
         // You can also create the header object manually
         protected override InspectorHeader Header =>
