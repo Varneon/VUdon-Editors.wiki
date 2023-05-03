@@ -1,20 +1,65 @@
-> ## 1. Create a script you want to create custom inspector for
->
-> ![image](https://user-images.githubusercontent.com/26690821/235864528-d1a14939-92c5-49bf-ab13-4293b897c13d.png)
+## 1. Create a script you want to create custom inspector for
 
-> ## 2. Create a new editor script which inherits from `Varneon.VUdon.Editors.Editor.InspectorBase`
->
-> ![image](https://user-images.githubusercontent.com/26690821/235866997-074a7b03-493c-4fa9-9ae8-2819bd47aa55.png)
+```csharp
+using UnityEngine;
 
-> ## 3. Implement all abstract `InspectorBase` properties
->
-> ![image](https://user-images.githubusercontent.com/26690821/235867106-25183781-df87-4858-87c4-514f7dd8254d.png)
+namespace Varneon.Examples
+{
+    public class MyScript : MonoBehaviour
+    {
+        [SerializeField]
+        private bool myBool;
 
-> ## 4. Provide a new header for the inspector
-> ## A) Utilize the provided `InspectorHeaderBuilder`
-> ![image](https://user-images.githubusercontent.com/26690821/235868080-5cd80736-35d1-4ab2-9d8e-17d13b94c408.png)
-> ## B) Create a new header manually
-> ![image](https://user-images.githubusercontent.com/26690821/235868882-e8fcb29c-f688-4eaf-8011-a4f73c293876.png)
+        [SerializeField]
+        private float myFloat = 7f;
+
+        [SerializeField]
+        private GameObject myGameObject;
+    }
+}
+```
+
+## 2. Create a new editor script which inherits from `Varneon.VUdon.Editors.Editor.InspectorBase`
+### 2. 1 Implement the abstract properties
+```csharp
+using UnityEditor;
+using Varneon.VUdon.Editors.Editor;
+
+namespace Varneon.Examples
+{
+    [CustomEditor(typeof(MyScript))]
+    public class MyScriptEditor : InspectorBase
+    {
+        // This is the preferences key for storing foldout states
+        protected override string FoldoutPersistenceKey => "Varneon/Examples/MyScript/Editor/Foldouts";
+
+        // You have to provide your own header, we will look at this next
+        protected override InspectorHeader Header => throw new System.NotImplementedException();
+    }
+}
+```
+
+### 2. 2 Provide a new header for the inspector
+2. 2) A) Utilize the provided `InspectorHeaderBuilder`
+```csharp
+        [SerializeField]
+        private Texture2D headerIcon;
+
+        // The toolkit provides an easy builder that you can utilize to build the header
+        protected override InspectorHeader Header => new InspectorHeaderBuilder()
+            .WithTitle("My Example Script")
+            .WithDescription("This is how to make a new custom inspector")
+            .WithURL("GitHub", "https://github.com/Varneon")
+            .WithIcon(headerIcon)
+            .Build();
+```
+
+2. 2) B) Create a new header manually
+```csharp
+        // You can also create the header object manually
+        protected override InspectorHeader Header =>
+            new InspectorHeader("My Example Script", "This is how to make a new custom inspector");
+```
 
 ## Done!
 You should now have a basic inspector that looks like this:
