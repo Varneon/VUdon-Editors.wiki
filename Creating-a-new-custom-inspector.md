@@ -31,7 +31,7 @@ namespace Varneon.Examples
     public class MyScriptEditor : InspectorBase
     {
         // This is the preferences key for storing foldout states
-        protected override string FoldoutPersistenceKey => "Varneon/Examples/MyScript/Editor/Foldouts";
+        protected override string PersistenceKey => "Varneon/Examples/MyScript/Editor/Foldouts";
 
         // You have to provide your own header, we will look at this next
         protected override InspectorHeader Header => throw new System.NotImplementedException();
